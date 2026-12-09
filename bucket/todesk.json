@@ -1,5 +1,5 @@
 {
-    "version": "5.4.1.0",
+    "version": "5.5.0.0",
     "description": "ToDesk Windows客户端",
     "homepage": "https://www.todesk.com/",
     "license": {
@@ -7,7 +7,7 @@
         "url": "https://www.todesk.com/pricing.html"
     },
     "url": "https://update.todesk.com/windows/ToDesk_Setup.exe#/dl.7z",
-    "hash": "ab4750b8ab135864a2cb33272dd4fcb9bda7abb0fc477dad04456868157a3c3a",
+    "hash": "6e513c0f4f484296a52bc7927b05ec43124e92a357829cf7616c4afebf2002d9",
     "pre_install": [
         "Expand-7ZipArchive \"$dir\\app64.7z\" \"$dir\"",
         "Remove-Item -R -Path \"$dir\\`$PLUGINSDIR\"",
