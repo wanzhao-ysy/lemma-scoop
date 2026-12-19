@@ -1,5 +1,5 @@
 {
-    "version": "4.51.1.7265",
+    "version": "4.52.0.7792",
     "description": "网易UU远程，提供低延迟远程连接与云游戏体验。",
     "homepage": "https://uuyc.163.com/",
     "license": {
@@ -7,7 +7,7 @@
         "url": "https://uuyc.163.com/"
     },
     "url": "https://api.nrd.nie.163.com/api/v1/release/dl/1?channel=gwqd#/uuyc.exe",
-    "hash": "f4c4cfce83cfd4c4c488a131d11d9024dbb90415647ea525f633d326286c8453",
+    "hash": "52ca915cb25844447488de2e47f8e403ad967aec059b41a56e038ffc5befb3b8",
     "installer": {
         "script": [
             "$src = \"$env:LOCALAPPDATA\\GameViewer\"",
