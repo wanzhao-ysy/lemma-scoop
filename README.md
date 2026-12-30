@@ -19,7 +19,6 @@ scoop install lemma-scoop/<app>
 | kimi-code | Kimi Code CLI |
 | pot-desktop | 跨平台划词翻译 |
 | uuyc | 网易 UU 远程 |
-| wechat | 微信 4.x |
 
 ## 说明
 
