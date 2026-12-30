@@ -1,0 +1,58 @@
+{
+    "version": "0.89.0",
+    "description": "Background computer-use driver for AI agents (CLI and MCP over stdio)",
+    "homepage": "https://cua.ai/docs/cua-driver",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.89.0/cua-driver-rs-0.89.0-windows-x86_64-cli.zip",
+            "hash": "505c4d247b669e1b768a0e045463e8cb812221d55b943c35e5e00d91014da0cd",
+            "extract_dir": "cua-driver-rs-0.89.0-windows-x86_64-cli"
+        },
+        "arm64": {
+            "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.89.0/cua-driver-rs-0.89.0-windows-arm64-cli.zip",
+            "hash": "d7452fe448e6ebaa734febbe139ff4b9bbcab3e0e13c74a4df6f40aecc73e220",
+            "extract_dir": "cua-driver-rs-0.89.0-windows-arm64-cli"
+        }
+    },
+    "pre_install": [
+        "$configPath = Join-Path $env:USERPROFILE '.cua-driver\\config.json'",
+        "if (!(Test-Path -LiteralPath $configPath)) {",
+        "    New-Item -ItemType Directory -Path (Split-Path $configPath) -Force | Out-Null",
+        "    [IO.File]::WriteAllText($configPath, '{\"update_check_enabled\":false}', (New-Object Text.UTF8Encoding $false))",
+        "} else {",
+        "    try {",
+        "        $cfg = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json -ErrorAction Stop",
+        "        if ($cfg -is [pscustomobject]) {",
+        "            if ($cfg.PSObject.Properties['update_check_enabled']) { $cfg.update_check_enabled = $false } else { $cfg | Add-Member -NotePropertyName update_check_enabled -NotePropertyValue $false }",
+        "            [IO.File]::WriteAllText($configPath, ($cfg | ConvertTo-Json -Depth 20), (New-Object Text.UTF8Encoding $false))",
+        "        }",
+        "    } catch { }",
+        "}"
+    ],
+    "bin": "cua-driver.exe",
+    "checkver": {
+        "url": "https://raw.githubusercontent.com/trycua/cua/refs/heads/main/.github/release-state/cua-driver-rs-published-version",
+        "regex": "^(\\d+\\.\\d+\\.\\d+)\\s*$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v$version/cua-driver-rs-$version-windows-x86_64-cli.zip",
+                "extract_dir": "cua-driver-rs-$version-windows-x86_64-cli"
+            },
+            "arm64": {
+                "url": "https://github.com/trycua/cua/releases/download/cua-driver-rs-v$version/cua-driver-rs-$version-windows-arm64-cli.zip",
+                "extract_dir": "cua-driver-rs-$version-windows-arm64-cli"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS",
+            "regex": "$sha256\\s+$basename"
+        }
+    },
+    "notes": [
+        "Automatic update checks are disabled; update via 'scoop update cua-driver'.",
+        "Scoop installs the driver without enabling autostart or configuring MCP clients. Run 'cua-driver doctor' to verify setup."
+    ]
+}

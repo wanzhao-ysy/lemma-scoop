@@ -15,6 +15,7 @@ scoop install lemma-scoop/<app>
 | --- | --- |
 | alma | Elegant AI Provider Orchestration |
 | bettergi | BetterGI · 更好的原神 |
+| cua-driver | 后台 Computer Use 桌面操控驱动 (CLI & MCP) |
 | geekez-browser | 指纹防关联浏览器(电商多账号,Xray 代理) |
 | keystats | 隐私优先的键鼠统计 |
 | kimi-code | Kimi Code CLI |
